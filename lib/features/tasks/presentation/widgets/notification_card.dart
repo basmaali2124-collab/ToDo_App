@@ -9,13 +9,13 @@ class NotificationHintCard extends StatelessWidget {
     final c = context.colors;
 
     return Card(
-      color: c.greenSoft,
+      color: c.blueSoft,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.notifications_none, color: c.green),
+            Icon(Icons.notifications_none, color: c.blue),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

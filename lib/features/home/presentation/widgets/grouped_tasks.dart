@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:to_do_app/core/models/task_model.dart';
 import 'package:to_do_app/core/theme/app_palette.dart';
-import 'package:to_do_app/core/utils/extensions.dart';
 import 'package:to_do_app/features/home/logic/home_state.dart';
 import 'package:to_do_app/features/home/presentation/widgets/tasks_grid.dart';
-
+import 'package:to_do_app/core/utils/date_bucket.dart';
 class GroupedTasks extends StatelessWidget {
   final HomeState home;
   final List<TaskModel> tasks;
@@ -13,10 +12,8 @@ class GroupedTasks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (home.category != null) return TasksGrid(tasks: tasks);
-
     final c = context.colors;
-    final grouped = home.groupByCategory(tasks);
+    final grouped = home.groupByDate(tasks);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,10 +22,12 @@ class GroupedTasks extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4, left: 4, bottom: 4),
             child: Text(
-              entry.key.label,
+              '${entry.key.label} (${entry.value.length})',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
-                    color: c.textSecondary,
+                    color: entry.key == DateBucket.overdue
+                        ? c.danger
+                        : c.textSecondary,
                   ),
             ),
           ),

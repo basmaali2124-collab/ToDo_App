@@ -41,7 +41,7 @@ class DateTimeRow extends StatelessWidget {
       prefixIcon: Icon(
         icon,
         size: 18,
-        color: hasError ? c.danger : c.green,
+        color: hasError ? c.danger : c.blue,
       ),
       prefixIconConstraints: const BoxConstraints(
         minWidth: 40,
@@ -110,11 +110,11 @@ class DateTimeRow extends StatelessWidget {
           : SizedBox(
               height: 48,
               width: double.infinity,
-              child: OutlinedButton.icon(
+              child: ElevatedButton(
                 onPressed: () => _pickTime(context),
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Add time'),
-              ),
+                child: Row(children: [ Icon(Icons.add_rounded, size: 18),
+                 const Text('Add time'),
+              ])),
             ),
     );
 

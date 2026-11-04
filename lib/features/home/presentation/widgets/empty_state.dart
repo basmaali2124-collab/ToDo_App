@@ -6,28 +6,27 @@ import 'package:to_do_app/features/home/logic/home_state.dart';
 class EmptyContent {
   final String title;
   final String subtitle;
-  final bool showAddButton;
 
-  const EmptyContent({
-    required this.title,
-    required this.subtitle,
-    this.showAddButton = false,
-  });
+  const EmptyContent({required this.title, required this.subtitle});
 }
 
 EmptyContent emptyContentFor(HomeState home, int total) {
   if (total == 0) {
     return const EmptyContent(
       title: 'Nothing on your list yet',
-      subtitle:
-          'Enjoy your free time or capture a new item to keep your mind clear.',
-      showAddButton: true,
+      subtitle: 'Enjoy your free time, or add a task whenever you are ready.',
     );
   }
   if (home.isSearching) {
     return const EmptyContent(
       title: 'No results found',
       subtitle: 'Try a different keyword or change the filter.',
+    );
+  }
+  if (home.hasMenuFilters) {
+    return const EmptyContent(
+      title: 'No matching tasks',
+      subtitle: 'Try a different category or priority.',
     );
   }
   return switch (home.status) {
@@ -49,14 +48,8 @@ EmptyContent emptyContentFor(HomeState home, int total) {
 class EmptyState extends StatelessWidget {
   final String title;
   final String subtitle;
-  final VoidCallback? onAddPressed;
 
-  const EmptyState({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    this.onAddPressed,
-  });
+  const EmptyState({super.key, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -64,22 +57,26 @@ class EmptyState extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(top: 62),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             CircleAvatar(
               radius: 60,
-              backgroundColor: c.greenSoft.withValues(alpha: 0.5),
+              backgroundColor: c.surface,
               child: Icon(
                 Icons.auto_awesome_outlined,
                 size: 56,
-                color: c.green,
+                color: c.textSecondary,
               ),
             ),
             const SizedBox(height: 28),
-            Text(title, textAlign: TextAlign.center, style: textTheme.titleLarge),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -89,20 +86,6 @@ class EmptyState extends StatelessWidget {
                 style: textTheme.bodyMedium?.copyWith(color: c.textSecondary),
               ),
             ),
-            if (onAddPressed != null) ...[
-              const SizedBox(height: 28),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(0, 56),
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  backgroundColor: c.greenSoft,
-                  foregroundColor: c.textMain,
-                ),
-                onPressed: onAddPressed,
-                icon: const Icon(Icons.add),
-                label: const Text('Add Your First Task'),
-              ),
-            ],
           ],
         ),
       ),

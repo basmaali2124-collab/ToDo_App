@@ -15,7 +15,7 @@ extension EnumLabel on Enum {
 extension TaskPriorityStyle on TaskPriority {
   Color colorOf(AppPalette p) => switch (this) {
         TaskPriority.high => p.danger,
-        TaskPriority.medium => p.blue,
+        TaskPriority.medium => p.upcoming,
         TaskPriority.low => p.taskCompleted,
       };
 }

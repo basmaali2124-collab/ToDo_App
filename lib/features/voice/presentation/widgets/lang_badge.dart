@@ -31,7 +31,7 @@ class LangBadge extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: c.green, width: 1.5),
+                border: Border.all(color: c.blue, width: 1.5),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -43,7 +43,7 @@ class LangBadge extends StatelessWidget {
               child: Text(
                 isAr ? 'ع' : 'EN',
                 style: TextStyle(
-                  color: c.green,
+                  color: c.blue,
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                 ),

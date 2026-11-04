@@ -5,7 +5,7 @@ import 'package:to_do_app/core/utils/extensions.dart';
 import 'package:to_do_app/core/widgets/app_snack_bar.dart';
 import 'package:to_do_app/features/home/logic/home_cubit.dart';
 import 'package:to_do_app/features/home/logic/home_state.dart';
-import 'package:to_do_app/features/home/presentation/widgets/category_filter.dart';
+import 'package:to_do_app/features/home/presentation/widgets/active_filters.dart';
 import 'package:to_do_app/features/home/presentation/widgets/empty_state.dart';
 import 'package:to_do_app/features/home/presentation/widgets/error_state.dart';
 import 'package:to_do_app/features/home/presentation/widgets/grouped_tasks.dart';
@@ -105,36 +105,35 @@ class _TasksSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, home) {
-        final filtered = home.apply(loaded.tasks);
-        final content = emptyContentFor(home, loaded.total);
+    return BlocListener<TasksCubit, TasksState>(
+      listenWhen: (_, curr) => curr is TasksLoaded,
+      listener: (context, state) => context
+          .read<HomeCubit>()
+          .syncCategory((state as TasksLoaded).tasks),
+      child: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, home) {
+          final filtered = home.apply(loaded.tasks);
+          final content = emptyContentFor(home, loaded.total);
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 12),
-            if (showSearch) ...[
-              TaskSearchField(query: home.query),
-              const SizedBox(height: 14),
-            ],
-            StatusFilter(home: home),
-            const SizedBox(height: 6),
-            CategoryFilter(selected: home.category),
-            const SizedBox(height: 16),
-            if (filtered.isEmpty)
-              EmptyState(
-                title: content.title,
-                subtitle: content.subtitle,
-                onAddPressed: content.showAddButton
-                    ? () => context.toView(const TaskForm())
-                    : null,
-              )
-            else
-              GroupedTasks(home: home, tasks: filtered),
-          ],
-        );
-      },
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
+              if (showSearch) ...[
+                TaskSearchField(query: home.query),
+                const SizedBox(height: 14),
+              ],
+              StatusFilter(home: home),
+              const SizedBox(height: 12),
+              ActiveFilters(home: home),
+              const SizedBox(height: 4),
+             if (filtered.isEmpty)
+  EmptyState(title: content.title, subtitle: content.subtitle)
+else
+  GroupedTasks(home: home, tasks: filtered), ],
+          );
+        },
+      ),
     );
   }
 }

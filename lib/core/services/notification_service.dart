@@ -8,6 +8,7 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   static const _defaultReminderHour = 9;
+  static const _reminderLead = Duration(minutes: 30);
 
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
@@ -46,7 +47,7 @@ class NotificationService {
     await ios?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
- Future<void> schedule(TaskModel task) => _guard(() async {
+  Future<void> schedule(TaskModel task) => _guard(() async {
     final id = task.id;
     if (id == null) return;
     await _plugin.cancel(id: id);
@@ -56,17 +57,38 @@ class NotificationService {
     if (task.isCompleted || base == null) return;
 
     final baseHasTime = isDeadline ? task.endHasTime : task.startHasTime;
+    final now = DateTime.now();
 
-    final fireAt = baseHasTime
-        ? base
-        : DateTime(base.year, base.month, base.day, _defaultReminderHour);
+    DateTime fireAt;
+    bool isEarly = false;
 
-    if (!fireAt.isAfter(DateTime.now())) return;
+    if (baseHasTime) {
+      fireAt = base.subtract(_reminderLead);
+      isEarly = true;
+      if (!fireAt.isAfter(now) && base.isAfter(now)) {
+        fireAt = base;
+        isEarly = false;
+      }
+    } else {
+      fireAt = DateTime(base.year, base.month, base.day, _defaultReminderHour);
+    }
+
+    if (!fireAt.isAfter(now)) return;
 
     final when = tz.TZDateTime.from(fireAt, tz.local);
-    final body = task.hasDescription
-        ? task.description!
-        : (isDeadline ? 'Your task is due now' : "It's time for your task");
+
+    final String defaultBody;
+    if (isEarly) {
+      defaultBody = isDeadline
+          ? 'Your task is due in 30 minutes'
+          : 'Your task starts in 30 minutes';
+    } else {
+      defaultBody = isDeadline
+          ? 'Your task is due now'
+          : "It's time for your task";
+    }
+
+    final body = task.hasDescription ? task.description! : defaultBody;
 
     Future<void> zoned(AndroidScheduleMode mode) => _plugin.zonedSchedule(
       id: id,

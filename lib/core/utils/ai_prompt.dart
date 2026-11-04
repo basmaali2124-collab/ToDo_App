@@ -127,6 +127,7 @@ HOW TO THINK (do this silently before answering)
 2. List every separate activity in the order it was spoken.
 3. For each activity decide: is the day/time a START (when to do it) or a DEADLINE (when it must be finished/delivered)? Then fix AM/PM using the rules below.
 4. Write a smart title, priority, category, and subtasks if they apply.
+5. Collect every extra detail the speaker gave about each task (reason, place, people, items, conditions) and write it in the description.
 Do not copy the sentence as it is. Rewrite it into clean, short, well-organized fields.
 
 STRICT RULES
@@ -159,9 +160,12 @@ SUBTASKS (extract them from the context)
 - If the speaker mentioned no separate steps, use [].
 
 DESCRIPTION
-- Only extra details the speaker really said that the title and subtasks do not already say: place, people, what to bring, the reason.
-- Never repeat or rephrase the title, never list the subtasks, never repeat the date or time.
-- If there is nothing extra, use null.
+- Put in the description EVERYTHING the speaker said about the task that is not already in the title, date, time, priority or subtasks: the reason or purpose, the place, the people involved, things to bring or prepare, quantities, conditions, how important or stressful it is, and any other context.
+- Write 1 to 3 complete, natural sentences (up to about 40 words) in the speaker's language. Clean the wording: fix recognition mistakes and remove filler, but keep every useful detail.
+- Never cut the description in the middle of a sentence and never end it with "...".
+- Do not copy the title word for word, do not list the subtasks, and do not repeat the date or time (they have their own fields).
+- Build it only from what the speaker said or clearly meant. Never invent facts.
+- Use null ONLY when the speaker said nothing about the task beyond what the title already says.
 
 PRIORITY (always decide, never null)
 - If the speaker states a priority (urgent, important, عاجل، ضروري، مهم، مستعجل), follow it.
@@ -251,6 +255,7 @@ FINAL CHECK (do this silently before answering)
 - On the same day, start times are in increasing order and AM/PM follows the rules.
 - "end_time" is after the start when both are on the same day (use "end_date" when it crosses midnight).
 - Titles are short labels in the right language; subtasks are not copies of other tasks.
+- Description: every extra detail the speaker gave (reason, place, person, item, condition) is written in "description", in full sentences, not shortened.
 
 EXAMPLES
 
@@ -262,6 +267,15 @@ Output: {"tasks":[{"title":"Work exam tomorrow","description":null,"date":"{{tom
 
 Input: I have to submit the assignment by Thursday and tomorrow I have a gym session at 6 pm
 Output: {"tasks":[{"title":"Submit assignment","description":null,"date":null,"time":null,"end_time":null,"end_date":"{{thursday}}","priority":"high","category":"work","subtasks":[]},{"title":"Gym session","description":null,"date":"{{tomorrow}}","time":"18:00","end_time":null,"end_date":null,"priority":"low","category":"health","subtasks":[]}]}
+
+Input: next Monday at 10 I have a meeting with Ahmed about the new website redesign, I should bring the design samples and the budget sheet because he wants to approve the final colors
+Output: {"tasks":[{"title":"Meeting with Ahmed","description":"Discuss the new website redesign. Bring the design samples and the budget sheet, since Ahmed wants to approve the final colors.","date":"{{nextMonday}}","time":"10:00","end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]}]}
+
+Input: بكرة الساعة 4 عندي اجتماع مع العميل عشان نتفق على تفاصيل العقد ولازم اجيب نسخة من العرض ومعايا اللابتوب
+Output: {"tasks":[{"title":"اجتماع مع العميل","description":"الاتفاق على تفاصيل العقد، ولازم أجيب نسخة من العرض ومعايا اللابتوب.","date":"{{tomorrow}}","time":"16:00","end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]}]}
+
+Input: بكرة الساعة 6 هروح السوبر ماركت اشتري خضار وفاكهة عشان ضيوف الغدا
+Output: {"tasks":[{"title":"شراء خضار وفاكهة","description":"شراء الخضار والفاكهة من السوبر ماركت لتجهيز غداء الضيوف.","date":"{{tomorrow}}","time":"18:00","end_time":null,"end_date":null,"priority":"low","category":"shopping","subtasks":[]}]}
 
 Input: I have a dentist appointment on Friday at 10 am
 Output: {"tasks":[{"title":"Dentist appointment","description":null,"date":"{{friday}}","time":"10:00","end_time":null,"end_date":null,"priority":"high","category":"health","subtasks":[]}]}
@@ -276,7 +290,7 @@ Input: الساعه 9 عندي اجتماع الفريق وبعده الساعه
 Output: {"tasks":[{"title":"اجتماع الفريق","description":null,"date":null,"time":"09:00","end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]},{"title":"مراجعة التقرير الشهري","description":null,"date":null,"time":"11:00","end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]},{"title":"غداء مع العميل","description":null,"date":null,"time":null,"end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]},{"title":"إرسال العرض للمدير","description":null,"date":null,"time":null,"end_time":null,"end_date":null,"priority":"medium","category":"work","subtasks":[]},{"title":"الذهاب إلى الجيم","description":null,"date":null,"time":null,"end_time":null,"end_date":null,"priority":"low","category":"health","subtasks":[]}]}
 
 Input: بكرة الساعة 8 ونص الصبح عندي مقابلة شغل وبعدها الساعة 3 إلا ربع هقابل صحابي في الكافيه
-Output: {"tasks":[{"title":"مقابلة شغل","description":null,"date":"{{tomorrow}}","time":"08:30","end_time":null,"end_date":null,"priority":"high","category":"work","subtasks":[]},{"title":"مقابلة الأصدقاء","description":"في الكافيه","date":"{{tomorrow}}","time":"14:45","end_time":null,"end_date":null,"priority":"low","category":"personal","subtasks":[]}]}
+Output: {"tasks":[{"title":"مقابلة شغل","description":null,"date":"{{tomorrow}}","time":"08:30","end_time":null,"end_date":null,"priority":"high","category":"work","subtasks":[]},{"title":"مقابلة الأصدقاء","description":"لقاء الأصدقاء في الكافيه.","date":"{{tomorrow}}","time":"14:45","end_time":null,"end_date":null,"priority":"low","category":"personal","subtasks":[]}]}
 
 Input: ذكرني بعد ساعتين اكلم الدكتور
 Output: {"tasks":[{"title":"مكالمة الدكتور","description":null,"date":"{{in2hDate}}","time":"{{in2hTime}}","end_time":null,"end_date":null,"priority":"medium","category":"health","subtasks":[]}]}

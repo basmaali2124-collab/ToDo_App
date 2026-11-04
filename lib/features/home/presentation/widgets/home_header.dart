@@ -5,12 +5,15 @@ import 'package:to_do_app/core/theme/app_palette.dart';
 import 'package:to_do_app/core/theme/theme_cubit.dart';
 import 'package:to_do_app/core/utils/extensions.dart';
 import 'package:to_do_app/core/widgets/circle_icon_button.dart';
+import 'package:to_do_app/features/home/logic/home_cubit.dart';
+import 'package:to_do_app/features/home/presentation/widgets/filter_sheet.dart';
 import 'package:to_do_app/features/tasks/presentation/task_form.dart';
+
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, this.trailing});
 
- final Widget? trailing;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +43,9 @@ class HomeHeader extends StatelessWidget {
                   ),
             ),
             CircleIconButton(
-              icon: Icons.add_rounded,
-              onPressed: () => context.toView(const TaskForm()),
-            ),
+               icon: Icons.add_rounded,
+               onPressed: () => context.toView(const TaskForm()),
+             ),
           ],
         ),
         const SizedBox(height: 20),

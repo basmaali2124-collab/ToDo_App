@@ -41,9 +41,10 @@ class SubtaskSection extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            IconButton.filled(
+            IconButton(style: IconButton.styleFrom(side: BorderSide(color: c.border)),
+              padding:EdgeInsets.all(8),
               onPressed: onAdd,
-              icon: const Icon(Icons.add_rounded),
+              icon: const Icon(Icons.add_rounded,size: 28,),
             ),
           ],
         ),

@@ -18,7 +18,7 @@ class MicCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final color = isListening ? c.danger : c.green;
+    final color = isListening ? c.danger : c.blue.withValues(alpha: 0.9);
 
     return Listener(
       onPointerDown: isProcessing ? null : (_) => onPressStart(),

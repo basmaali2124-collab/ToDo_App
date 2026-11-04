@@ -20,13 +20,6 @@ class StatusFilter extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          FilterChipButton(
-            label: 'Priority',
-            icon: Icons.filter_list_rounded,
-            isSelected: home.sortByPriority,
-            filterType: FilterType.priority,
-            onPressed: cubit.toggleSortByPriority,
-          ),
           for (final status in <TaskStatus?>[null, ...TaskStatus.values])
             FilterChipButton(
               label: status?.label ?? 'All',

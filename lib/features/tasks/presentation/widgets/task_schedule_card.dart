@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:to_do_app/core/theme/app_palette.dart';
 import 'package:to_do_app/core/utils/validation_helper.dart';
 import 'package:to_do_app/features/tasks/logic/schedule_errors.dart';
 import 'package:to_do_app/features/tasks/presentation/widgets/date_time_row.dart';
@@ -111,13 +112,22 @@ class _ScheduleSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = value;
 
-    if (v == null) {
+        if (v == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FieldLabel(label),
-          OutlinedButton.icon(
+          ElevatedButton.icon(
+            
             onPressed: onAdd,
+            style: ElevatedButton.styleFrom(
+              side: BorderSide(color: context.colors.border),
+              backgroundColor: context.colors.surface,
+              foregroundColor: context.colors.textSecondary,
+              minimumSize: Size.zero, 
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
             icon: const Icon(Icons.add_rounded, size: 18),
             label: Text(addLabel),
           ),
@@ -125,7 +135,7 @@ class _ScheduleSection extends StatelessWidget {
       );
     }
 
-    return Column(
+        return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -142,7 +152,7 @@ class _ScheduleSection extends StatelessWidget {
           hasTime: hasTime,
           dateError: dateError,
           timeError: timeError,
-          onChanged: onChanged,
+          onChanged: (date) => date == null ? onRemove() : onChanged(date),
           onTimeChanged: onTimeChanged,
         ),
       ],

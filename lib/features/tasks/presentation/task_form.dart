@@ -29,6 +29,7 @@ class TaskForm extends StatefulWidget {
 
 class _TaskFormState extends State<TaskForm> {
   final _formKey = GlobalKey<FormState>();
+  bool _saving = false;
 
   late final TaskFormController _form = TaskFormController(task: widget.task);
 
@@ -38,25 +39,40 @@ class _TaskFormState extends State<TaskForm> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
+    if (_saving) return;
     if (!_formKey.currentState!.validate()) return;
 
     final startChanged = _form.startChanged;
     final endChanged = _form.endChanged;
+    final cubit = context.read<TasksCubit>();
+    final task = _form.buildTask();
 
-    final error = context.read<TasksCubit>().save(
-          _form.buildTask(),
-          validateDates: startChanged || endChanged,
-          validateStart: startChanged,
-          validateEnd: endChanged,
-        );
+    final error = cubit.save(
+      task,
+      validateDates: startChanged || endChanged,
+      validateStart: startChanged,
+      validateEnd: endChanged,
+    );
 
     if (error != DateTimeError.none) {
       _form.setDateError(error);
       return;
     }
 
-    Navigator.pop(context);
+    _saving = true;
+    try {
+      if (_form.isEdit) {
+        await cubit.updateTask(task);
+      } else {
+        final ok = await cubit.addTasks([task]);
+        if (!ok) return; 
+      }
+    } finally {
+      _saving = false;
+    }
+
+    if (mounted) Navigator.pop(context);
   }
 
   @override

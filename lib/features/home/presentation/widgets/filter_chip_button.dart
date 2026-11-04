@@ -23,19 +23,22 @@ class FilterChipButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
 
-    final (main, soft) = switch (filterType) {
-      FilterType.status => (c.green, c.greenSoft),
-      FilterType.priority => (c.pink, c.pinkSoft),
-      FilterType.category => (c.blue, c.blueSoft),
+    final main = switch (filterType) {
+      FilterType.status => c.blue.withValues(alpha: 0.8),
+      FilterType.priority => c.pink,
+      FilterType.category => c.blue,
     };
 
-    final foreground = isSelected ? Colors.white : main;
+    // غير المختار محايد، والمختار بس هو اللي ياخد اللون
+    final foreground = isSelected ? Colors.white : c.textSecondary;
 
     return Padding(
       padding: const EdgeInsets.all(4),
       child: Material(
-        color: isSelected ? main : soft,
-        shape: const StadiumBorder(),
+        color: isSelected ? main : c.surface,
+        shape: StadiumBorder(
+          side: isSelected ? BorderSide.none : BorderSide(color: c.border),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,
