@@ -15,7 +15,7 @@ extension EnumLabel on Enum {
 extension TaskPriorityStyle on TaskPriority {
   Color colorOf(AppPalette p) => switch (this) {
         TaskPriority.high => p.danger,
-        TaskPriority.medium => p.upcoming,
+        TaskPriority.medium => p.amber,
         TaskPriority.low => p.taskCompleted,
       };
 }
@@ -31,18 +31,33 @@ extension CategoryStyle on TaskCategory {
       };
 }
 
+extension RelativeDateLabel on DateTime {
+ String relativeDate(String Function(DateTime) fallback) {
+    final now = DateTime.now();
+final today = DateTime.utc(now.year, now.month, now.day);
+    final thisDay = DateTime.utc(year, month, day);
+
+    return switch (thisDay.difference(today).inDays) {
+      0 => 'Today',
+      1 => 'Tomorrow',
+      _ => fallback(this),
+    };
+  }
+}
+
 extension TaskFormatting on TaskModel {
   String get dateLine {
+    String full(DateTime d) => d.relativeDate(AppFormats.date.format);
+    String short(DateTime d) => d.relativeDate(AppFormats.dayMonth.format);
+
     final s = startAt;
     final e = endAt;
 
     if (s == null && e == null) return 'No date';
-    if (s == null) return 'Due ${AppFormats.date.format(e!)}';
-    if (e == null) return AppFormats.date.format(s);
+    if (s == null) return 'Due ${full(e!)}';
+    if (e == null) return full(s);
 
-    return DateUtils.isSameDay(s, e)
-        ? AppFormats.date.format(s)
-        : '${AppFormats.dayMonth.format(s)} → ${AppFormats.date.format(e)}';
+    return DateUtils.isSameDay(s, e) ? full(s) : '${short(s)} → ${full(e)}';
   }
 
   String? get timeLine {
@@ -55,7 +70,7 @@ extension TaskFormatting on TaskModel {
     if (s != null) return AppFormats.time.format(s);
     if (e != null) {
       final t = AppFormats.time.format(e);
-     return startAt == null ? t : 'Ends $t';
+      return startAt == null ? t : 'Ends $t';
     }
     return null;
   }

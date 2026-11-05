@@ -7,12 +7,10 @@ class AppTheme {
   static ThemeData get darkTheme => _build(Brightness.dark, AppPalette.dark);
 
   static ThemeData _build(Brightness brightness, AppPalette p) {
-    final isDark = brightness == Brightness.dark;
-
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: p.green,
-      onPrimary: isDark ? Colors.black : Colors.white,
+      primary: p.blue, 
+      onPrimary: Colors.white, 
       secondary: p.blue,
       onSecondary: Colors.white,
       error: p.danger,
@@ -30,7 +28,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      primaryColor: p.green,
+      primaryColor: p.blue, 
       scaffoldBackgroundColor: p.background,
       fontFamily: AppTypography.fontFamily,
       colorScheme: scheme,

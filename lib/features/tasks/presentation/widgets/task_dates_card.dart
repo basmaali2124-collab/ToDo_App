@@ -43,8 +43,8 @@ class TaskDatesCard extends StatelessWidget {
         ),
       TimeStatus.upcoming => (
           'Upcoming',
-          c.upcoming,
-          c.upcomingBg,
+          c.textSecondary, 
+          c.neutralSoft, 
           Icons.schedule_rounded,
         ),
       TimeStatus.ongoing => (
@@ -74,8 +74,8 @@ class TaskDatesCard extends StatelessWidget {
     final hasDuration = hasStart && hasEnd && startHasTime && endHasTime;
 
     return SectionCard(
-      color: c.blueSoft.withValues(alpha: 0.35),
-      borderColor: c.blue.withValues(alpha: 0.25),
+      color: c.blueSoft,
+      borderColor: c.border,
       children: [
         Row(
           children: [
@@ -211,7 +211,7 @@ class TaskDatesCard extends StatelessWidget {
               Icon(
                 Icons.hourglass_bottom_rounded,
                 size: 20,
-                color: c.pink,
+                color: c.textSecondary,
               ),
               const SizedBox(width: 8),
               Column(

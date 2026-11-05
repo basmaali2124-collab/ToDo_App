@@ -66,7 +66,7 @@ class SubtaskSection extends StatelessWidget {
                     Icon(
                       Icons.subdirectory_arrow_right_rounded,
                       size: 18,
-                      color: c.green,
+                      color: c.blue,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -74,7 +74,6 @@ class SubtaskSection extends StatelessWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.close_rounded, size: 18),
-                      color: c.danger,
                       visualDensity: VisualDensity.compact,
                       onPressed: () => onRemove(i),
                     ),

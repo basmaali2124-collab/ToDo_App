@@ -30,7 +30,7 @@ class _FilterButton extends StatelessWidget {
               width: 14,
               height: 14,
               decoration: BoxDecoration(
-                color: c.pink,
+                color: c.blue, 
                 shape: BoxShape.circle,
                 border: Border.all(color: c.surface, width: 2),
               ),

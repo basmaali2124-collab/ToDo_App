@@ -1,12 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Palette rules:
-/// - [blue] is the ONLY accent: buttons, mic, selected filter, category chip.
-/// - Priority colors are semantic and used for priority only:
-///   Low = green, Medium = amber, High = danger.
-/// - [upcoming] is a status, so it uses the accent blue (not a 4th hue).
-/// - Dates / secondary chips use [neutralSoft] + [textSecondary].
-/// - Every *Soft color is the same hue as its foreground, at low opacity.
 class AppPalette {
   final Color background;
   final Color surface;
@@ -14,19 +7,15 @@ class AppPalette {
   final Color textMain;
   final Color textSecondary;
   final Color taskCompleted;
-  final Color neutralSoft; // NEW: neutral chip background (dates, etc.)
-  final Color green; // priority: Low
+  final Color neutralSoft; 
+  final Color green; 
   final Color greenSoft;
-  final Color amber; // NEW — priority: Medium
-  final Color amberSoft; // NEW
-  final Color blue; // primary accent
+  final Color amber;
+  final Color amberSoft;
+  final Color blue; 
   final Color blueSoft;
-  final Color pink; // secondary accent (purple) — categories
-  final Color pinkSoft;
-  final Color danger; // priority: High, delete, recording
+  final Color danger; 
   final Color dangerSoft;
-  final Color upcoming; // status badge (uses accent blue)
-  final Color upcomingBg;
 
   const AppPalette({
     required this.background,
@@ -42,12 +31,8 @@ class AppPalette {
     required this.amberSoft,
     required this.blue,
     required this.blueSoft,
-    required this.pink,
-    required this.pinkSoft,
     required this.danger,
     required this.dangerSoft,
-    required this.upcoming,
-    required this.upcomingBg,
   });
 
   static const light = AppPalette(
@@ -64,12 +49,8 @@ class AppPalette {
     amberSoft: Color(0xFFFCF1DC),
     blue: Color(0xFF2F74D0),
     blueSoft: Color(0xFFEAF1FB),
-    pink: Color(0xFF8E5BD0),
-    pinkSoft: Color(0xFFF1EAFA),
     danger: Color(0xFFC84A4A),
     dangerSoft: Color(0xFFFBEAEA),
-    upcoming: Color(0xFF2F74D0),
-    upcomingBg: Color(0xFFEAF1FB),
   );
 
   static const dark = AppPalette(
@@ -86,12 +67,8 @@ class AppPalette {
     amberSoft: Color(0xFF3A2F17),
     blue: Color(0xFF3F82DB),
     blueSoft: Color(0xFF1A2B44),
-    pink: Color(0xFFB38AE8),
-    pinkSoft: Color(0xFF2D2340),
     danger: Color(0xFFE07070),
     dangerSoft: Color(0xFF3A2224),
-    upcoming: Color(0xFF6FA5EC),
-    upcomingBg: Color(0xFF1A2B44),
   );
 }
 

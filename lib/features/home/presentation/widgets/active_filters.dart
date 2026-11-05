@@ -34,8 +34,8 @@ class ActiveFilters extends StatelessWidget {
             _RemovableChip(
               icon: Icons.flag_rounded,
               label: home.priority!.label,
-              main: c.pink,
-              soft: c.pinkSoft,
+              main: c.blue, 
+              soft: c.blueSoft,
               onRemove: () => cubit.setPriority(null),
             ),
         ],

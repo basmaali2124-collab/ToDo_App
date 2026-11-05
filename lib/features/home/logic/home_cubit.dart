@@ -13,7 +13,6 @@ class HomeCubit extends Cubit<HomeState> {
     emit(state.copyWith(categories: next));
   }
 
-  /// اختيار أولوية بيقفل الترتيب حسب الأولوية
   void setPriority(TaskPriority? priority) => emit(
         state.copyWith(
           priority: priority,
@@ -25,7 +24,6 @@ class HomeCubit extends Cubit<HomeState> {
     if (query != state.query) emit(state.copyWith(query: query));
   }
 
-  /// تفعيل الترتيب بيمسح اختيار الأولوية
   void toggleSortByPriority() {
     final enable = !state.sortByPriority;
     emit(

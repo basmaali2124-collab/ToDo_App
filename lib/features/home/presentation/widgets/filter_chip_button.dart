@@ -22,14 +22,7 @@ class FilterChipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-
-    final main = switch (filterType) {
-      FilterType.status => c.blue.withValues(alpha: 0.8),
-      FilterType.priority => c.pink,
-      FilterType.category => c.blue,
-    };
-
-    // غير المختار محايد، والمختار بس هو اللي ياخد اللون
+    final main = c.blue;
     final foreground = isSelected ? Colors.white : c.textSecondary;
 
     return Padding(

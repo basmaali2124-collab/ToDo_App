@@ -46,7 +46,6 @@ class TaskScheduleCard extends StatelessWidget {
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-
     final s = start;
 
     return SectionCard(
@@ -58,8 +57,7 @@ class TaskScheduleCard extends StatelessWidget {
           hasTime: startHasTime,
           dateError: errors.startDate,
           timeError: errors.startTime,
-          onAdd: () => onStartChanged(today),
-          onRemove: () => onStartChanged(null),
+          pickerInitialDate: today,
           onChanged: onStartChanged,
           onTimeChanged: onStartTimeChanged,
         ),
@@ -71,10 +69,8 @@ class TaskScheduleCard extends StatelessWidget {
           hasTime: endHasTime,
           dateError: errors.endDate,
           timeError: errors.endTime,
-          onAdd: () => onEndChanged(
-            s == null ? today : DateTime(s.year, s.month, s.day),
-          ),
-          onRemove: () => onEndChanged(null),
+          pickerInitialDate:
+              s == null ? today : DateTime(s.year, s.month, s.day),
           onChanged: onEndChanged,
           onTimeChanged: onEndTimeChanged,
         ),
@@ -90,8 +86,7 @@ class _ScheduleSection extends StatelessWidget {
   final bool hasTime;
   final String? dateError;
   final String? timeError;
-  final VoidCallback onAdd;
-  final VoidCallback onRemove;
+  final DateTime pickerInitialDate;
   final ValueChanged<DateTime?> onChanged;
   final ValueChanged<DateTime?> onTimeChanged;
 
@@ -102,29 +97,40 @@ class _ScheduleSection extends StatelessWidget {
     required this.hasTime,
     required this.dateError,
     required this.timeError,
-    required this.onAdd,
-    required this.onRemove,
+    required this.pickerInitialDate,
     required this.onChanged,
     required this.onTimeChanged,
   });
+
+  Future<void> _pickDate(BuildContext context) async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: pickerInitialDate,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+
+   if (picked == null) return;
+
+    onChanged(DateTime(picked.year, picked.month, picked.day));
+  }
 
   @override
   Widget build(BuildContext context) {
     final v = value;
 
-        if (v == null) {
+    if (v == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FieldLabel(label),
           ElevatedButton.icon(
-            
-            onPressed: onAdd,
+            onPressed: () => _pickDate(context),
             style: ElevatedButton.styleFrom(
               side: BorderSide(color: context.colors.border),
               backgroundColor: context.colors.surface,
               foregroundColor: context.colors.textSecondary,
-              minimumSize: Size.zero, 
+              minimumSize: Size.zero,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
@@ -135,24 +141,16 @@ class _ScheduleSection extends StatelessWidget {
       );
     }
 
-        return Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(child: FieldLabel(label)),
-            TextButton(
-              onPressed: onRemove,
-              child: const Text('Remove'),
-            ),
-          ],
-        ),
+        FieldLabel(label),
         DateTimeRow(
           value: v,
           hasTime: hasTime,
           dateError: dateError,
           timeError: timeError,
-          onChanged: (date) => date == null ? onRemove() : onChanged(date),
+          onChanged: onChanged,
           onTimeChanged: onTimeChanged,
         ),
       ],

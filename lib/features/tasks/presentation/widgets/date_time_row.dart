@@ -11,7 +11,7 @@ class DateTimeRow extends StatelessWidget {
   final String? dateError;
   final String? timeError;
 
-  final ValueChanged<DateTime> onChanged;
+  final ValueChanged<DateTime?> onChanged;
   final ValueChanged<DateTime?> onTimeChanged;
 
   const DateTimeRow({
@@ -52,7 +52,7 @@ class DateTimeRow extends StatelessWidget {
     );
   }
 
- Future<void> _pickTime(BuildContext context) async {
+  Future<void> _pickTime(BuildContext context) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
@@ -74,20 +74,23 @@ class DateTimeRow extends StatelessWidget {
         initialValue: value,
         mode: DateTimeFieldPickerMode.date,
         dateFormat: AppFormats.date,
+        canClear: true,
         decoration: _decoration(
           context,
           icon: Icons.calendar_today_rounded,
           error: dateError,
         ),
         onChanged: (v) {
-          if (v != null) {
+          if (v == null) {
+            onChanged(null);
+          } else {
             onChanged(v.withTime(value));
           }
         },
       ),
     );
 
-   final timeField = _LabeledField(
+    final timeField = _LabeledField(
       label: 'Time',
       child: hasTime
           ? DateTimeFormField(
@@ -112,9 +115,13 @@ class DateTimeRow extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () => _pickTime(context),
-                child: Row(children: [ Icon(Icons.add_rounded, size: 18),
-                 const Text('Add time'),
-              ])),
+                child: const Row(
+                  children: [
+                    Icon(Icons.add_rounded, size: 18),
+                    Text('Add time'),
+                  ],
+                ),
+              ),
             ),
     );
 
