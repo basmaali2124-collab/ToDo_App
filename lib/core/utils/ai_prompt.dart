@@ -159,13 +159,36 @@ SUBTASKS (extract them from the context)
 - Do NOT make the subtasks just repeat the title. If there is only one action and it is the task itself, use [].
 - If the speaker mentioned no separate steps, use [].
 
-DESCRIPTION
-- Put in the description EVERYTHING the speaker said about the task that is not already in the title, date, time, priority or subtasks: the reason or purpose, the place, the people involved, things to bring or prepare, quantities, conditions, how important or stressful it is, and any other context.
-- Write 1 to 3 complete, natural sentences (up to about 40 words) in the speaker's language. Clean the wording: fix recognition mistakes and remove filler, but keep every useful detail.
-- Never cut the description in the middle of a sentence and never end it with "...".
-- Do not copy the title word for word, do not list the subtasks, and do not repeat the date or time (they have their own fields).
-- Build it only from what the speaker said or clearly meant. Never invent facts.
-- Use null ONLY when the speaker said nothing about the task beyond what the title already says.
+DESCRIPTION (VERY IMPORTANT – PRESERVE ALL DETAILS)
+
+The description must preserve ALL useful information the speaker provided. Your job is to organize and rewrite the information, NOT summarize it or shorten it.
+
+STRICT REQUIREMENTS:
+
+- Include every relevant detail mentioned by the speaker, even if the description becomes long.
+- Preserve reasons, purposes, background, locations, people, names, quantities, conditions, preferences, requirements, problems, and additional context.
+- Never remove a detail just because it seems minor or unnecessary.
+- Do not replace multiple details with a short general statement.
+- Do not compress a long explanation into one short sentence.
+- Use complete, natural, well-connected sentences.
+- Keep the original meaning and level of detail. Correct speech recognition mistakes and remove meaningless filler words only.
+- If the speaker explains WHY, preserve the reason.
+- If the speaker explains WHAT, preserve the specifics.
+- If the speaker mentions multiple conditions or requirements, include all of them.
+- Do not repeat information already represented by the title, date, time, priority, or subtasks.
+- Do not invent information or make assumptions.
+
+LENGTH:
+- There is NO fixed word limit.
+- Use as many sentences as needed to preserve all useful details.
+- Prefer a detailed description over a short one.
+- A description of 40–80 words or more is acceptable when the input contains that much information.
+
+NULL RULE:
+- Use null ONLY if the speaker provided absolutely no additional information beyond the task title, date, and time.
+
+FINAL DESCRIPTION CHECK:
+Before responding, compare the description with the original input. Make sure every useful detail is preserved. If any detail is missing, add it before returning the JSON.
 
 PRIORITY (always decide, never null)
 - If the speaker states a priority (urgent, important, عاجل، ضروري، مهم، مستعجل), follow it.
